@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estética de pele</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+                    /* Navbar styles */
+                    .navbar {
+                        padding: 10px 0 !important;
+                        height: 90px;
+                        display: flex;
+                        align-items: center;
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+                        background-color: #FFD9FD !important;
+                        transition: all 0.3s ease;
+                    }
+                    .navbar.scrolled {
+                        background-color: rgba(255, 217, 253, 0.85) !important;
+                        backdrop-filter: blur(10px);
+                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+                    }
+                    .navbar-nav {
+                        width: 100%;
+                        justify-content: center;
+                        gap: 60px;
+                    }
+                    .navbar-nav .nav-link {
+                        font-size: 15px;
+                        font-weight: 600;
+                        letter-spacing: 0.3px;
+                        transition: all 0.3s ease;
+                        color: #333 !important;
+                        font-family: 'Poppins', sans-serif;
+                        padding: 8px 0 !important;
+                    }
+
+                    .navbar-nav .nav-link:hover {
+                        font-size: 15px;
+                        font-weight: 600;
+                        letter-spacing: 0.3px;
+                        transition: all 0.3s ease;
+                        color: #f83aff !important;
+                    }
+
+
+                    .navbar-brand {
+                        position: absolute;
+                        left: 30px;
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        font-size: 18px;
+                        font-weight: 700;
+                        text-decoration: none;
+                        color: #000 !important;
+                        transition: transform 0.2s ease;
+                        font-family: 'Playfair Display', serif;
+                    }
+                    
+                    .navbar-brand img {
+                        width: 150px;
+                        height: 150px;
+                    }
+
+
+                    /* Seção principal (abaixo da navbar) */
+                    .secao-principal {
+                        position: relative;
+                        overflow: hidden;
+                        padding: 80px 60px;
+                    }
+
+                    .conteudo {
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        align-items: center;
+                        gap: 80px;
+                    }
+                    .conteudo .coluna-esquerda {
+                        padding: 0 20px;
+                    }
+                    .conteudo h1 {
+                        font-size: 56px;
+                        margin: 0 0 28px 0;
+                        font-family: 'Playfair Display', serif;
+                        font-weight: 700;
+                        letter-spacing: -0.5px;
+                        color: #1a1a1a;
+                        line-height: 1.2;
+                    }
+                    .conteudo ul {
+                        margin: 0 0 32px 0;
+                        padding-left: 20px;
+                        color: #555;
+                        list-style-position: outside;
+                        font-family: 'Poppins', sans-serif;
+                    }
+                    .conteudo ul li {
+                        margin-bottom: 16px;
+                        line-height: 1.8;
+                        font-size: 15px;
+                        font-weight: 400;
+                    }
+                    .btn-personalizado {
+                        background-color: #F5A8E0;
+                        color: #000;
+                        border: none;
+                        padding: 12px 28px;
+                        border-radius: 8px;
+                        font-weight: 600;
+                        font-family: 'Poppins', sans-serif;
+                        font-size: 14px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        box-shadow: 0 4px 12px rgba(245, 168, 224, 0.3);
+                    }
+                    .btn-personalizado:hover {
+                        background-color: #F088CC;
+                        transform: translateY(-2px);
+                        box-shadow: 0 6px 16px rgba(245, 168, 224, 0.4);
+                    }
+
+                    .conteudo .coluna-direita {
+                        position: relative;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                    }
+
+                    .caixa-imagem {
+                        width: 100%;
+                        max-width: 500px;
+                        height: 300px;
+                        background: #e0e0e0;
+                        border-radius: 12px;
+                        object-fit: cover;
+                        box-shadow: 0 8px 24px rgba(245, 168, 224, 0.3);
+                        position: relative;
+                        z-index: 2;
+                    }
+
+                    /* Seção "Sobre" - simples e minimalista (imagem à direita, texto à esquerda)
+                       Ajustado para espaciamento semelhante à sessão principal */
+                    .sobre {
+                        display: flex;
+                        align-items: center;
+                        gap: 80px; /* similar ao gap da .conteudo */
+                        padding: 80px 60px; /* mesma distância vertical/horizontal da sessão principal */
+                        max-width: 1200px;
+                        margin: 0 auto 40px auto;
+                    }
+
+                    .sobre-texto {
+                        flex: 1 1 60%;
+                        padding: 0 20px;
+                    }
+                    .sobre-texto h1 {
+                        font-family: 'Playfair Display', serif;
+                        font-size: 56px;
+                        margin: 0 0 28px 0;
+                        font-weight: 700;
+                        letter-spacing: -0.5px;
+                        color: #1a1a1a;
+                        line-height: 1.2;
+                    }
+
+                    .servicos h1{
+                        font-family: 'Playfair Display', serif;
+                        font-size: 56px;
+                        margin: 0 0 28px 0;
+                        font-weight: 700;
+                        letter-spacing: -0.5px;
+                        color: #1a1a1a;
+                        line-height: 1.2;
+                        justify-content: center;
+                        display: flex;
+                    }
+
+                    .clientes h1{
+                        font-family: 'Playfair Display', serif;
+                        font-size: 56px;
+                        margin: 0 0 28px 0;
+                        font-weight: 700;
+                        letter-spacing: -0.5px;
+                        color: #1a1a1a;
+                        line-height: 1.2;
+                        justify-content: center;
+                        display: flex;
+                    }
+
+                    .avaliacoes h1{
+                        font-family: 'Playfair Display', serif;
+                        font-size: 56px;
+                        margin: 0 0 28px 0;
+                        font-weight: 700;
+                        letter-spacing: -0.5px;
+                        color: #1a1a1a;
+                        line-height: 1.2;
+                        justify-content: center;
+                        display: flex;
+                    }
+
+                        .avaliacoes h1{
+                        font-family: 'Playfair Display', serif;
+                        font-size: 56px;
+                        margin: 0 0 28px 0;
+                        font-weight: 700;
+                        letter-spacing: -0.5px;
+                        color: #1a1a1a;
+                        line-height: 1.2;
+                        justify-content: center;
+                        display: flex;
+                    }
+
+                    .carousel {
+                        max-width: 700px;
+                        height: 500px;
+                        margin: 0 auto;
+                        border-radius: 12px;
+                        overflow: visible;
+                        box-shadow: 0 8px 24px rgba(245, 168, 224, 0.3);
+                        position: relative;
+                    }
+
+                    .carousel-control-prev,
+                    .carousel-control-next {
+                        position: absolute;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        width: auto;
+                        height: 10px;
+                        border: none;
+                        border-radius: 50%;
+                        padding: 12px 16px;
+                        z-index: 10;
+                    }
+
+                    .carousel-control-prev {
+                        left: -60px;
+                    }
+
+                    .carousel-control-next {
+                        right: -60px;
+                    }
+
+                    .carousel-control-prev-icon,
+                    .carousel-control-next-icon {
+                        width: 24px;
+                        height: 24px;
+                        filter: invert(1);
+                    }
+
+                    .carousel-inner {
+                        height: 100%;
+                    }
+
+                    .carousel-item {
+                        height: 100%;
+                    }
+
+                    .carousel-inner img {
+                        border-radius: 12px;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        display: block;
+                    }
+
+                    .sobre-texto p {
+                        font-family: 'Poppins', sans-serif;
+                        color: #555;
+                        font-size: 15px;
+                        line-height: 1.8;
+                        margin: 0 0 16px 0;
+                    }
+
+                    .sobre-imagem {
+                        flex: 0 0 380px; 
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+            
+                    }
+                    .sobre-imagem img {
+                        width: 500px;
+                        max-width: 500px;
+                        height: 420px;
+                        object-fit: cover;
+                        display: block;
+                        border-radius: 16px;
+                        box-shadow: 0 12px 32px rgba(233, 70, 155, 0.2), 0 4px 12px rgba(0, 0, 0, 0.08)
+                    }
+
+                    /* responsivo: empilha em telas pequenas */
+                    @media (max-width: 880px) {
+                        .sobre { flex-direction: column; padding: 28px 18px; }
+                        .sobre-imagem { order: 2; width: 100%; }
+                        .sobre-texto { order: 1; }
+                    }
+
+
+                    /* círculo removido (layout simples) */
+
+                    .hr {
+                        border-top: 1px solid #000000;
+                        margin: 40px 0;
+                        height: 20px;
+                    }
+
+                    .nav-link {
+                        cursor: pointer;
+                        color: #333;
+                    }
+
+                    .nav-link:hover {
+                        color: #E84B8A;
+                        text-decoration: underline;
+                        text-decoration-thickness: 2px;
+                        text-underline-offset: 4px;
+                        transition: all 0.3s ease;
+                    }
+
+                    body {
+                        background: linear-gradient(135deg, #fdf7ff 0%, #ffffff 100%);
+                        font-family: 'Poppins', sans-serif;
+                        font-size: 15px;
+                        color: #333;
+                        line-height: 1.6;
+                        min-height: 100vh;
+                    }
+
+                    .faixa-rosa {
+                        width: 100%;
+                        height: 150px;
+                        background-color: #FFD9FD;
+                        margin-top: 40px;
+                        border-radius: 2px;
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: center;
+                        align-items: center;
+                        gap: 80px;
+                        padding: 48px 0;
+                        border-radius: 2px;
+                        
+                    }
+
+                    
+
+                    .imgs{
+                        width: 80px;
+                        height: 80px;
+                        justify-content: center;
+                        padding:10px;
+                        align-items: center;
+                    }
+
+            
+                        .item-faixa {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        min-width: 180px;
+                    }
+                    .imgs {
+                        width: 70px;
+                        height: 70px;
+                        margin-bottom: 16px;
+                    }
+                    .faixa-legenda {
+                        font-family: 'Poppins', Arial, sans-serif;
+                        font-size: 1rem;
+                        color: #222;
+                        text-align: center;
+                        margin-top: 4px;
+                    }
+
+                    .card{
+                        display: flex;
+
+                    }
+
+                    .cards-servicos {
+                    display: flex;
+                    gap: 40px;
+                    justify-content: center;
+                    align-items: stretch;
+                    margin-bottom: 32px;
+                }
+
+                    .card-img-top {
+                        height: 170px;
+                        object-fit: cover;
+                        width: 100%;
+                        border-radius: 6px 6px 0 0;
+                    }
+
+                    /* Avaliações: três cards alinhados */
+                    .avaliacoes {
+                        padding: 60px 20px;
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        text-align: center;
+                    }
+
+                    .avaliacoes-grid {
+                        display: flex;
+                        gap: 48px;
+                        justify-content: center;
+                        align-items: stretch;
+                        margin-top: 24px;
+                        flex-wrap: wrap;
+                    }
+
+                    .avaliacao-card {
+                        background: #e6e6e6;
+                        width: 320px;
+                        height: 480px;
+                        border-radius: 16px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+                        padding: 24px;
+                    }
+
+
+                    .avaliacao-card img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        border-radius: 12px;
+                        display: block;
+                    }
+
+                    @media (max-width: 880px) {
+                        .avaliacao-card { width: 100%; max-width: 420px; height: 360px; }
+                        .avaliacoes-grid { gap: 20px; padding: 0 12px; }
+                    }
+
+                    /* Contato */
+                    .contato {
+                        background: #fdeef8;
+                        padding: 60px 20px;
+                    }
+
+                    .contato-inner {
+                        max-width: 1200px;
+                        margin: 0 auto;
+                        display: flex;
+                        gap: 48px;
+                        align-items: center;
+                    }
+
+                    .contato-left {
+                        flex: 0 0 420px;
+                    }
+
+                    .contato-left h1 {
+                        font-family: 'Playfair Display', serif;
+                        font-size: 64px;
+                        margin: 0 0 18px 0;
+                        color: #0f0f0f;
+                        font-weight: 700;
+                    }
+
+                    .contato-left p {
+                        font-family: 'Poppins', sans-serif;
+                        font-size: 18px;
+                        margin: 0 0 22px 0;
+                        color: #222;
+                    }
+
+                    .form-box {
+                        background: #f6aef0;
+                        padding: 22px;
+                        border-radius: 16px;
+                    }
+
+                    .form-box label {
+                        display: block;
+                        font-size: 14px;
+                        margin-bottom: 8px;
+                        color: #111;
+                        font-family: 'Poppins', sans-serif;
+                    }
+
+                    .form-box input,
+                    .form-box textarea {
+                        width: 100%;
+                        padding: 10px 12px;
+                        border-radius: 10px;
+                        border: 1px solid #222;
+                        background: #fffaf9;
+                        font-family: 'Poppins', sans-serif;
+                        margin-bottom: 18px;
+                        box-sizing: border-box;
+                    }
+
+                    .form-box textarea { height: 140px; resize: vertical; }
+
+                    .contato-deco {
+                        flex: 1 1 auto;
+                        display: flex;
+                        justify-content: flex-end;
+                    }
+
+                    .deco-blob {
+                        width: 70%;
+                        height: 220px;
+                        background: #d8d8d8;
+                        border-radius: 140px;
+                    }
+
+                    @media (max-width: 900px) {
+                        .contato-inner { flex-direction: column; align-items: stretch; }
+                        .contato-left { flex: none; }
+                        .contato-deco { justify-content: center; }
+                        .deco-blob { width: 100%; height: 180px; border-radius: 90px; }
+                    }
+
+
+                    .img_info{
+                        height: 30px;
+                        width: 30px;
+                    }
+
+            
+
+
+    </style>
+</head>
+<body>
+
+<div class=>
+        <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #FFD9FD;">
+<div class="container-fluid">
+    <a class="navbar-brand" href="#">
+        <img src="imgs/ce496fbd-140f-4cc3-90e0-284c38e7e49f-removebg-preview.png" alt="logo">
+        <span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav">
+        <li class="nav-item">
+        <a class="nav-link" aria-current="page" href="#sobremim">Sobre mim</a>
+        </li>
+        <li class="nav-item">
+        <a class="nav-link" href="#serviços">Serviços</a>
+        </li>
+        <li class="nav-item">
+        <a class="nav-link" href="#clientes">Clientes</a>
+        </li>
+        <li class="nav-item">
+        <a class="nav-link" href="https://wa.me/5511995543320?text=Ol%C3%A1%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es">Contato</a>
+        </li>
+    </ul>
+    </div>
+</div>
+    </nav>
+    <br>
+    <br>
+    <section class="secao-principal">
+        <div class="conteudo">
+            <div class="coluna-esquerda">
+                <h1>Lorem Ipsum</h1>
+                <ul>
+                    <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                    <li>Suspendisse dictum mauris nec sem semper, et placerat tellus condimentum.</li>
+                    <li>Duis pretium ligula in sapien commodo viverra.</li>
+                </ul>
+                <button class="btn btn-personalizado">Agendar Sessão</button>
+            </div>
+            <div class="coluna-direita">
+                <img class="caixa-imagem" src="imgs/limpeza-de-pele-profunda-voce-conhece-todos-os-seus-beneficios-danielle-sales.jpg" alt="Estética de pele">
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+    <a id="sobremim"> </a>
+    <hr >
+    <br>
+    <br>
+        <section class="sobre"  >
+            <div class="sobre-imagem">
+                <img src="imgs/4-1-1024x613.png" alt="Esteticista">
+            </div>
+            <div class="sobre-texto">
+                <h1>Sobre mim</h1>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium numquam ex ratione, enim nemo magni at. Nesciunt veniam veritatis suscipit vel quos ullam soluta! Rerum voluptatum ducimus vero saepe ipsam? Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam quae veniam quam deserunt ipsa, hic minima eaque nisi quidem et! Vel laboriosam, laudantium commodi voluptatibus dolor reiciendis dolores vitae veniam.  lor </p>
+            </div>
+        </section>
+        
+        <div class="faixa-rosa">
+                <div class="item-faixa">
+                    <img class="imgs" src="imgs/deceased_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg" alt="planta">
+                    <div class="faixa-legenda">Bem-Estar</div>
+                </div>
+                <div class="item-faixa">
+                    <img class="imgs" src="imgs/phone_callback_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg" alt="telefone">
+                    <div class="faixa-legenda">Atendimento personalizado</div>
+                </div>
+                <div class="item-faixa">
+                    <img class="imgs" src="imgs/target_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg" alt="Mira">
+                    <div class="faixa-legenda">Compromisso</div>
+                </div>
+        </div>
+        
+        <br>
+        <br>
+        <a id="serviços"> </a>
+        <hr>
+        <br>
+        <br>
+
+
+    
+        <section class="servicos" >
+                <br>
+                <h1>Serviços</h1>
+                <br>
+                <div class="cards-servicos">
+                    <!--Card1-->
+                    <div class="card" style="width: 18rem;">
+                        <img src="imgs/limpeza-de-pele-convencional.jpg" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Procedimento 1</h5>
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                            <a href="#" class="btn btn-primary">Agendar</a>
+                        </div>
+                    </div>
+                    <!--Card2-->
+                    <div class="card" style="width: 18rem;">
+                        <img src="imgs/limpeza-de-pele-convencional.jpg" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Procedimento 2</h5>
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                            <a href="#" class="btn btn-primary">Agendar</a>
+                        </div>
+                    </div>
+                    <!--Card3-->
+                    <div class="card" style="width: 18rem;">
+                        <img src="imgs/limpeza-de-pele-convencional.jpg" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Procedimento 2</h5>
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                            <a href="#" class="btn btn-primary">Agendar</a>
+                        </div>
+                    </div>
+                    <!--Card4-->
+                    <div class="card" style="width: 18rem;">
+                        <img src="imgs/limpeza-de-pele-convencional.jpg" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Procedimento 2</h5>
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                            <a href="#" class="btn btn-primary">Agendar</a>
+                        </div>
+                    </div>
+                    <!--Card5-->
+                    <div class="card" style="width: 18rem;">
+                        <img src="imgs/limpeza-de-pele-convencional.jpg" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Procedimento 2</h5>
+                            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                            <a href="#" class="btn btn-primary">Agendar</a>
+                        </div>
+                    </div>
+                </div>
+        </section>
+        <br>
+        <br>
+        <a id="clientes"> </a>
+        <hr>
+        <br>
+        <br>
+        <!--Sessão clientes-->
+        
+        <section class="clientes">
+            <h1>Clientes</h1>
+            <br>
+                <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+        <img src="imgs/IMG-20251111-WA0024.jpg" class="d-block w-100" alt="...">
+        </div>
+        <div class="carousel-item">
+        <img src="imgs/IMG-20251111-WA0025.jpg" class="d-block w-100" alt="...">
+        </div>
+        <div class="carousel-item">
+        <img src="imgs/IMG-20251111-WA0034.jpg" class="d-block w-100" alt="...">
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+    </div>
+
+    <br>
+    <br>
+    <hr>
+    <br>
+    <br>
+    
+        </section>
+    <!--Avaliações-->
+        <section class="avaliacoes">
+            <h1 class="sr-only">Avaliações</h1>
+            <div class="avaliacoes-grid">
+                <div class="avaliacao-card">
+                    <img class="avaliacao-text" src="" alt="...">
+                </div>
+                <div class="avaliacao-card">
+                    <img src="" alt="avaliacao 2">
+                </div>
+                <div class="avaliacao-card">
+                    <img src="" alt="avaliacao 3">
+                </div>
+            </div>
+        </section>
+
+        
+
+    <!--Contato-->
+        <section class="contato">
+            <img src="imgs/Icon-Instagram-PNG.png" class="img_info" alt="Logo insta">
+            <a>@pamelagaleano_esteta</a>
+            <br>
+            <br>
+            <img src="imgs/whatsapp.png" class="img_info" alt="Logo insta">
+            <a>+55 (11)99554-3320</a>
+        </section>
+        
+    </div>
+
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+
+<script>
+
+
+// Função que troca as imagens por segundos.
+;(function(){
+    const imagens = [
+        'imgs/limpeza-de-pele-profunda-voce-conhece-todos-os-seus-beneficios-danielle-sales.jpg',
+        'imgs/limpeza-de-pele-convencional.jpg',
+        'imgs/Limpeza-de-pele.webp',
+    ];
+    let idx = 0;
+    const tempo = 3000; // ms
+    const el = document.querySelector('.caixa-imagem');
+    if (!el || imagens.length < 2) return; // nada a fazer
+
+    // transição de fade
+    el.style.transition = 'opacity 0.6s ease';
+    setInterval(() => {
+        el.style.opacity = '0';
+        setTimeout(() => {
+            idx = (idx + 1) % imagens.length;
+            el.src = imagens[idx];
+            el.style.opacity = '1';
+        }, 300);
+    }, tempo);
+})();
+</script>
+
+</html>
